@@ -1,0 +1,242 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Fellowship of Love — Signing Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root{
+      --bg:#f9fafb;
+      --card:#ffffff;
+      --accent:#7c3aed;
+      --love:#e63946;
+      --muted:#555;
+      --soft-shadow:rgba(0,0,0,0.08);
+      --ivory:#fbf7f0;
+      --gold:#b8860b;
+    }
+    body{
+      font-family:'Inter', system-ui, sans-serif;
+      background:var(--bg);
+      margin:0;
+      padding:28px;
+      color:#111;
+    }
+    .container{max-width:900px;margin:18px auto;}
+    .card{
+      background:var(--card);
+      border-radius:14px;
+      padding:24px;
+      box-shadow:0 8px 24px var(--soft-shadow);
+    }
+    header{text-align:center;margin-bottom:14px}
+    .logo{font-size:46px;color:var(--love);}
+    h1{color:var(--accent);margin:8px 0 6px;font-family:'Cinzel',serif}
+    .quote{color:var(--muted);margin-bottom:8px;font-style:italic}
+    .lead{color:var(--muted);max-width:720px;margin:6px auto 12px}
+    .article{background:linear-gradient(180deg,#fff,#f8f3ea);padding:12px;border-left:4px solid rgba(124,58,237,0.12);border-radius:8px;margin:12px 0}
+    .article strong{color:var(--accent)}
+    label{display:block;margin-top:12px;font-weight:600}
+    input[type="text"]{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin-top:6px;font-size:15px}
+    .checkbox{display:flex;align-items:center;gap:10px;margin-top:10px}
+    .actions{display:flex;gap:8px;margin-top:16px}
+    button{border-radius:10px;padding:10px 14px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-secondary{background:#efefef;color:#111}
+    footer{text-align:center;margin-top:20px;color:var(--muted);font-size:13px}
+
+    /* === Certificate (Parchment Style) === */
+    .wrap{max-width:900px;margin:22px auto;padding:26px;background:linear-gradient(180deg,#fff,#f8f3ea);
+      border-radius:12px;box-shadow:0 6px 18px rgba(10,10,20,0.06);border:1px solid rgba(0,0,0,0.04);display:none}
+    .parchment{background:linear-gradient(180deg,#fffaf0,#fbf1df);padding:30px;border-radius:12px;
+      border:1px solid #efe1c6;position:relative;font-family:Georgia,'Times New Roman',serif}
+    .watermark{position:absolute;left:50%;top:30px;transform:translateX(-50%);opacity:0.06;font-size:160px;
+      color:var(--accent);pointer-events:none;font-family:'Cinzel',serif}
+    .cert-title{font-family:'Cinzel',serif;color:var(--accent);text-align:center;margin:0;font-size:34px}
+    .subtitle{text-align:center;font-family:'Uncial Antiqua',serif;color:#5b3b00;margin-top:6px}
+    .cert-body{margin-top:18px;font-size:18px;line-height:1.6;text-align:center}
+    .name{font-size:28px;font-weight:700;margin-top:10px;color:#222}
+    .role{font-size:20px;color:var(--gold);margin-top:8px}
+    .signed{margin-top:30px;text-align:center;font-weight:700}
+    .muted{color:var(--muted)}
+    .cert-actions{margin-top:22px;text-align:center}
+    .btn{display:inline-block;margin:6px;padding:10px 16px;border-radius:10px;border:none;background:var(--accent);
+      color:#fff;font-weight:700;cursor:pointer}
+    .btn.alt{background:#e3d9b8;color:#111}
+    @media print{body{background:white}.cert-actions{display:none}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" id="agreementCard">
+      <header>
+        <div class="logo">💍</div>
+        <h1>The Fellowship of Love</h1>
+        <div class="quote">“One girl to rule them all, one bond to bind them in love.” — The Fellowship of Love</div>
+        <div class="lead">A small contract for big feelings — sincere, funny, and bound by the sacred rules of love. Read the articles, enter your name, accept, and then sign the Fellowship.</div>
+      </header>
+
+      <section id="articles">
+        <div class="article"><strong>Article I — Purpose</strong><div class="muted">To formalize an exclusive, affectionate fellowship with Sayofunmi consisting of companionship, support, snack-sharing decisions, and mutual encouragement.</div></div>
+        <div class="article"><strong>Article II — Duties & Perks</strong>
+          <ul>
+            <li>Unlimited hugs, kisses, thoughtful compliments, and the occasional goofy moments</li>
+            <li>Spontaneous, slightly awkward compliments on a semi-regular basis.</li>
+            <li>Movie nights (including the option to watch anime and choose a terrible movie and still enjoy it)</li>
+            <li>Regular check-ins on feelings, meme sharing (valid emotional currency).</li>
+          </ul>
+        </div>
+        <div class="article"><strong>Article III — Conflict Resolution</strong><div class="muted">Disagreements will be settled first with a humble apology, then with a fair random game. Final appeal may involve snacks or long hugs.</div></div>
+        <div class="article"><strong>Article IV — Mandatory Activities</strong>
+          <ul>
+            <li>Attend church and pray together (flexible, but sacred tradition).</li>
+            <li>Weekly or bi-weekly date (flexible).</li>
+            <li>Annual adventuring day (small-scale exploration recommended).</li>
+            <li>Watch “The Lord of the Rings” trilogy at least once together per year.</li>
+            <li>Mutual support for goals, exams, projects, and whatnots.</li>
+          </ul>
+        </div>
+        <div class="article"><strong>Article V — Privacy </strong>
+          <div class="muted">All shared secrets remain secret and are protected under the Love Confidentiality Act (LCA) unless explicitly consented to become stories told at parties. Includes: embarrassing playlists, cheat codes, and password hints (but not passwords).</div>
+        </div>
+        <div class="article"><strong>Article VI — Exit Clause (This will not happen IJN)</strong>
+          <div class="muted">Either party may propose an amicable change of status. If a breakup occurs, it must be handled with kindness, honesty, and at least one box of tissues or comfort food. A happily ever after arc is hoped for in this fellowship.</div>
+        </div>
+        <div class="article"><strong>Article VII — Small Print (Because It Looks Official)</strong>
+          <div class="muted">By signing, you consent to being adored, challenged to occasional awkwardness, and included in my contact list as "Important Person (Do Not Delete)".</div>
+        </div>
+      </section>
+
+      <label for="fullname">Your full name (to seal the bond):</label>
+      <input id="fullname" type="text" placeholder="e.g. Arwen Undómiel" />
+
+      <div class="checkbox">
+        <input id="agree" type="checkbox" />
+        <label for="agree"><strong>I, the undersigned, accept the terms of this Fellowship of Love.</strong></label>
+      </div>
+
+      <div class="actions">
+        <button id="submitBtn" class="btn-primary">Sign & Generate Certificate</button>
+        <button id="previewBtn" class="btn-secondary">Preview</button>
+      </div>
+    </div>
+
+    <!-- === PARCHMENT CERTIFICATE SECTION === -->
+    <div class="wrap" id="certificateWrap">
+      <div class="parchment" id="parchment">
+        <div class="watermark">✶</div>
+        <h1 class="cert-title">The Fellowship of Love</h1>
+        <div class="subtitle">Certificate of Girlfriendship</div>
+        <div class="cert-body">
+          <div>Be it known that</div>
+          <div class="name" id="certName">[Her Name]</div>
+          <div class="role">is hereby welcomed as a cherished member of the Fellowship of Love</div>
+          <div style="margin-top:12px;">and is bound to laughter, loyalty, and shared affection, effective <span id="effDate">[Date]</span>.</div>
+          <div class="signed">Signed with affection,<br>Sayofunmi 💍</div>
+          <div class="muted" style="margin-top:10px">Verification: <span id="hash">LOTR-XXXX</span></div>
+        </div>
+        <div class="cert-actions">
+          <button id="downloadCert" class="btn">📜 Download Certificate (PDF)</button>
+          <button id="downloadAgreement" class="btn alt">🧾 Download Agreement (PDF)</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>© 2025 The Fellowship of Love | Crafted with humor, courage, love and a sprinkle of magic 💫</footer>
+  </div>
+
+  <script>
+    const { jsPDF } = window.jspdf;
+
+    function tinyHash(s){
+      let h=2166136261;
+      for(let i=0;i<s.length;i++){
+        h^=s.charCodeAt(i);
+        h+=(h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24);
+      }
+      return (h>>>0).toString(16).slice(0,10);
+    }
+
+    const submitBtn=document.getElementById('submitBtn');
+    const previewBtn=document.getElementById('previewBtn');
+    const fullname=document.getElementById('fullname');
+    const agree=document.getElementById('agree');
+    const wrap=document.getElementById('certificateWrap');
+
+    function generateCertificate(){
+      const name=fullname.value.trim();
+      if(!name){alert('Please enter your name to continue your quest.');return;}
+      if(!agree.checked){alert('You must swear the oath of love before proceeding.');return;}
+      const effDate=new Date().toLocaleDateString();
+      document.getElementById('certName').textContent=name;
+      document.getElementById('effDate').textContent=effDate;
+      const hash='LOTR-'+tinyHash(name+effDate).toUpperCase();
+      document.getElementById('hash').textContent=hash;
+      wrap.style.display='block';
+      wrap.scrollIntoView({behavior:'smooth'});
+    }
+
+    submitBtn.addEventListener('click',generateCertificate);
+    previewBtn.addEventListener('click',generateCertificate);
+
+    async function elementToPdf(el, filename){
+      const canvas=await html2canvas(el,{scale:2,useCORS:true,backgroundColor:null});
+      const imgData=canvas.toDataURL('image/png');
+      const pdf=new jsPDF({orientation:'landscape'});
+      const imgProps=pdf.getImageProperties(imgData);
+      const pdfWidth=pdf.internal.pageSize.getWidth();
+      const pdfHeight=(imgProps.height * pdfWidth) / imgProps.width;
+      pdf.addImage(imgData,'PNG',0,0,pdfWidth,pdfHeight);
+      pdf.save(filename);
+    }
+
+    document.getElementById('downloadCert').addEventListener('click',()=>{
+      elementToPdf(document.getElementById('parchment'),'Fellowship_of_Love_Certificate.pdf');
+    });
+
+    document.getElementById('downloadAgreement').addEventListener('click',async()=>{
+      const name=document.getElementById('certName').textContent;
+      const effDate=document.getElementById('effDate').textContent;
+      const agreementHTML=`
+        <div style='font-family:Georgia, serif; padding:40px; background:#fbf7f0;'>
+          <h1>The Fellowship of Love — Agreement</h1>
+          <p><em>Signed by: ${name}</em></p>
+          <p><em>Date: ${effDate}</em></p>
+          <hr />
+          <h3>Article I — Purpose</h3>
+          <p>To bind two hearts in love, support, and shared snacks — not by law, but by affection and mutual respect.</p>
+          <h3>Article II — Duties & Perks</h3>
+          <ul>
+            <li>Unlimited hugs, sincere compliments, and occasional goofy serenades.</li>
+            <li>Movie nights and emotional support in all quests.</li>
+            <li>Co-op in both adventures and quiet days; memes are accepted emotional currency.</li>
+            <li>Spontaneous ice-cream pilgrimages and support during challenges.</li>
+          </ul>
+          <h3>Article III — Conflict Resolution</h3>
+          <p>Disagreements: talk it out kindly. If stuck, resolve with rock–paper–scissors or chocolate arbitration.</p>
+          <h3>Article IV — Rituals</h3>
+          <ol>
+            <li>Weekly or bi-weekly date (flexible).</li>
+            <li>Annual 'Unexpected Journey' — small road trip or cozy weekend.</li>
+            <li>Watch “The Lord of the Rings” at least once together per year.</li>
+          </ol>
+          <h3>Article V — Confidential Scrolls</h3>
+          <p>Secrets and silly playlists remain private unless both agree otherwise.</p>
+          <h3>Article VI — The Eternal Clause</h3>
+          <p>This agreement stands indefinitely, renewable by shared happiness and mutual care.</p>
+          <p style='margin-top:30px; font-weight:bold;'>Signed with affection,<br/>Sayofunmi 💍</p>
+        </div>`;
+      const temp=document.createElement('div');
+      temp.style.width='900px';
+      temp.innerHTML=agreementHTML;
+      document.body.appendChild(temp);
+      await elementToPdf(temp,'Fellowship_of_Love_Agreement.pdf');
+      document.body.removeChild(temp);
+    });
+  </script>
+</body>
+</html>
